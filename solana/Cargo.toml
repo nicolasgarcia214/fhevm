@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/confidential-token-receiver-sdk",
     "crates/zama-fhe",
+    "crates/zama-host-events",
     "programs/confidential-token",
     "programs/confidential-token-receiver",
     "programs/zama-host",

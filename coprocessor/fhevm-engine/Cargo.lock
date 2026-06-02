@@ -4961,6 +4961,7 @@ dependencies = [
  "tracing-test",
  "union-find",
  "url",
+ "zama-host-events",
 ]
 
 [[package]]
@@ -10844,6 +10845,7 @@ dependencies = [
  "serde_json",
  "sqlx",
  "testcontainers",
+ "tfhe",
  "tokio",
  "tokio-util",
  "tracing",
@@ -12626,6 +12628,14 @@ dependencies = [
  "solana-instructions-sysvar",
  "solana-sha256-hasher",
  "solana-sysvar",
+]
+
+[[package]]
+name = "zama-host-events"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "sha2 0.10.9",
 ]
 
 [[package]]

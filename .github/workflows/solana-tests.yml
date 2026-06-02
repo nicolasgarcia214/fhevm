@@ -1,6 +1,7 @@
 name: solana-tests
 
 on:
+  # Manual run from the Actions tab (e.g. validate Solana without touching solana/**).
   workflow_dispatch:
   pull_request:
 
@@ -37,7 +38,7 @@ jobs:
               - solana/**
               - coprocessor/fhevm-engine/host-listener/idl/zama_host.json
 
-  build-and-test:
+  solana:
     name: solana-tests/build-and-test
     needs: check-changes
     if: ${{ github.event_name == 'workflow_dispatch' || needs.check-changes.outputs.changes-solana == 'true' }}
@@ -56,6 +57,8 @@ jobs:
         with:
           toolchain-file: solana/rust-toolchain.toml
 
+      # Anchor 1.x is not published on npm (@coral-xyz/anchor-cli stops at 0.31.x).
+      # Official install path: AVM from solana-foundation/anchor (matches Anchor.toml).
       - name: Cache Solana CLI and AVM
         uses: actions/cache@1bd1e32a3bdc45362d1e726936510720a7c30a57 # v4.2.0
         with:
@@ -84,8 +87,11 @@ jobs:
           anchor --version
           test "$(anchor --version)" = "anchor-cli ${ANCHOR_VERSION}"
 
-      - name: Build Anchor programs and check host-listener IDL sync
-        run: bash scripts/check-zama-host-idl.sh
+      - name: Build Anchor programs
+        run: NO_DNA=1 anchor build --ignore-keys
+
+      - name: Check host-listener IDL sync
+        run: SKIP_ANCHOR_BUILD=1 bash scripts/check-zama-host-idl.sh
 
       - name: Run Solana workspace tests
         run: cargo test --workspace

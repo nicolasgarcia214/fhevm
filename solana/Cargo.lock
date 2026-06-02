@@ -5280,6 +5280,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "zama-host-events"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+ "sha2 0.10.9",
+]
+
+[[package]]
 name = "zama-solana-runtime-tests"
 version = "0.1.0"
 dependencies = [
